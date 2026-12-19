@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+art-src
+dev/
+__pycache__/
+*.pyc
+inspo/

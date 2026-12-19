@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0a1f">
+  <meta name="description" content="Indian Music Group, St. Xavier's College, Mumbai. Indian classical music concerts since 1973, and Janfest every 25 and 26 January.">
+  <title>Indian Music Group · St. Xavier's College, Mumbai</title>
+  <link rel="icon" href="assets/layers/orb.webp">
+  <link rel="preload" href="assets/layers/logo-white.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/layers/curtain-back.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/layers/fx-lamp.webp" as="image">
+  <link rel="preload" href="assets/layers/fx-beam.webp" as="image">
+  <link rel="preload" href="assets/fonts/RozhaOne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Loader + intro only on a fresh visit to the top of the page with motion allowed.
+    // Demo switches: ?look=raga|poster|classic (type and colour), ?bg=silk|pool|smoke (pond shader), ?demo shows a picker.
+    (function () {
+      var q = new URLSearchParams(location.search), d = document.documentElement;
+      var fresh = !location.hash || location.hash === "#top";
+      var motion = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+      if ((fresh && motion) || q.has("seek")) d.classList.add("intro", "is-loading");
+      d.dataset.look = /^(raga|poster|classic)$/.test(q.get("look")) ? q.get("look") : "raga";
+      d.dataset.bg = /^(silk|pool|smoke)$/.test(q.get("bg")) ? q.get("bg") : "silk";
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts.css?v=12">
+  <link rel="stylesheet" href="site.css?v=17">
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="assets/lenis.min.js" defer></script>
+  <script src="site.js?v=17" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- jharokha arch, the frame IMG uses on its countdown posts -->
+      <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0,1 V.30 C0,.22 .06,.20 .12,.19 C.20,.17 .25,.13 .30,.08 C.36,.03 .43,.0 .5,0 C.57,0 .64,.03 .70,.08 C.75,.13 .80,.17 .88,.19 C.94,.20 1,.22 1,.30 V1 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Loader: the IMG signature (a sitar: gourd, neck, frets, 'img' on the string) draws itself -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-ink"></div>
+    <svg class="mandala" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+    <div class="loader-stage">
+      <svg class="sig" viewBox="0 0 1200 516">
+        <defs>
+          <mask id="sig-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="516">
+            <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+              <path class="d d-body" stroke-width="46" d="M9,250 C2,330 18,420 66,462 C116,506 200,508 252,470 C302,432 322,362 350,292 C374,236 402,200 444,174 C484,150 522,140 560,129 C584,121 597,110 606,96"/>
+              <path class="d d-img" stroke-width="54" d="M615,36 L615,126 C620,150 644,154 652,126 C660,90 674,90 681,126 C688,152 706,152 713,126 C719,90 736,90 742,126 C748,152 762,150 767,124 C772,80 790,30 815,30 C842,30 840,92 833,140 C828,190 828,252 812,252 C794,252 798,196 818,160 C830,146 852,148 880,148"/>
+              <path class="d d-dot" stroke-width="30" d="M614,6 L616,24"/>
+              <path class="d d-fret1" stroke-width="30" d="M76,166 L84,166 M102,166 L340,163"/>
+              <path class="d d-fret2" stroke-width="30" d="M76,212 L84,212 M102,212 L228,212"/>
+              <path class="d d-peg" stroke-width="24" d="M8,160 L8,198"/>
+            </g>
+          </mask>
+        </defs>
+        <image href="assets/layers/logo-white.webp" width="1200" height="516" mask="url(#sig-draw)" class="sig-art"/>
+        <image href="assets/layers/logo-white.webp" width="1200" height="516" class="sig-full" opacity="0" clip-path="url(#sig-clip)"/>
+        <clipPath id="sig-clip"><rect width="884" height="516"/></clipPath>
+        <!-- the string is drawn live so it can be plucked -->
+        <path class="sig-string" d="M880,148 Q1038,148 1196,148" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+        <radialGradient id="spark-g"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#f6f898"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></radialGradient>
+        <circle class="sig-spark" r="34" fill="url(#spark-g)" opacity="0"/>
+      </svg>
+    </div>
+    <p class="loader-count"><span class="count">000</span><small>Tuning the tanpura</small></p>
+    <button class="loader-skip" type="button">Skip intro</button>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Indian Music Group, home">
+      <span class="mask"><span class="rise"><img src="assets/layers/logo-white.webp" width="1200" height="516" alt=""></span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#about"><span class="mask"><span class="rise"><i>01</i>About</span></span></a>
+      <a href="#janfest"><span class="mask"><span class="rise"><i>02</i>Janfest</span></span></a>
+      <a href="#events"><span class="mask"><span class="rise"><i>03</i>Events</span></span></a>
+      <a href="#membership"><span class="mask"><span class="rise"><i>04</i>Membership</span></span></a>
+      <a href="/venue"><span class="mask"><span class="rise"><i>05</i>Venue</span></span></a>
+    </nav>
+    <button class="sound" type="button" aria-pressed="false" aria-label="Play a tanpura drone">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="mask"><span class="rise sound-label">Sound off</span></span>
+    </button>
+  </header>
+  <div class="nav-sentinel" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- ============ HERO: the stage ============
+         Layers are grouped by depth so the pointer parallax moves a handful of composited layers.
+         Back to front: backdrop, orb, musicians, front curtain (intro only), drapes and valance,
+         beams (screen), lamps, foreground plants. Beams and lamps share one depth so the light
+         never slides off the lens. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pin">
+        <figure class="stage" aria-label="Illustrated concert stage: red curtains, stage lights, the IMG lotus, and five musicians on tabla, vocals, sitar, esraj and bansuri">
+          <div class="plx g-back" data-depth="3">
+            <img class="l-back" src="assets/layers/curtain-back.webp" alt="">
+            <div class="l-glow"></div>
+            <div class="ensemble pools" aria-hidden="true"></div>
+            <img class="l-floor" src="assets/layers/floor-c.webp" alt="">
+          </div>
+
+          <!-- house lights: dims the backdrop only, so the lotus stays the brightest thing on the stage -->
+          <div class="l-dark" aria-hidden="true"></div>
+
+          <div class="plx g-orb" data-depth="8">
+            <div class="ensemble">
+              <div class="orb-wrap">
+                <div class="orb-halo"></div>
+                <div class="orb">
+                  <img class="orb-img" src="assets/layers/orb.webp" alt="" width="900" height="900">
+                  <div class="orb-shade"></div>
+                </div>
+                <svg class="orb-ring" viewBox="0 0 200 200" aria-hidden="true">
+                  <path id="ring-top" d="M14,100 a86,86 0 0,1 172,0" fill="none"/>
+                  <path id="ring-bot" d="M8.6,100 a91.4,91.4 0 0,0 182.8,0" fill="none"/>
+                  <text><textPath href="#ring-top" startOffset="50%" text-anchor="middle">INDIAN MUSIC GROUP</textPath></text>
+                  <text><textPath href="#ring-bot" startOffset="50%" text-anchor="middle">ST. XAVIER’S COLLEGE · SINCE 1973</textPath></text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- the dive past the point where the lotus fills the frame is drawn here (WebGL): a page layer
+               zoomed 90x is re-rastered at 90x whenever Chrome has dropped its tiles -->
+          <canvas class="portal-gl" aria-hidden="true"></canvas>
+
+          <div class="plx g-players" data-depth="16">
+            <div class="ensemble players">
+              <button class="player p-tabla" type="button" data-i="0" data-name="Tabla" aria-label="Tabla"><img src="assets/layers/m-tabla.webp" alt=""></button>
+              <button class="player p-vocal" type="button" data-i="1" data-name="Vocals" aria-label="Vocals"><img src="assets/layers/m-vocal.webp" alt=""></button>
+              <button class="player p-sitar" type="button" data-i="2" data-name="Sitar" aria-label="Sitar"><img src="assets/layers/m-sitar.webp" alt=""></button>
+              <button class="player p-esraj" type="button" data-i="3" data-name="Esraj" aria-label="Esraj"><img src="assets/layers/m-esraj.webp" alt=""></button>
+              <button class="player p-flute" type="button" data-i="4" data-name="Bansuri" aria-label="Bansuri"><img src="assets/layers/m-flute.svg" alt=""></button>
+              <p class="player-tag" aria-hidden="true"><span></span></p>
+            </div>
+          </div>
+
+          <canvas class="dust" aria-hidden="true"></canvas>
+
+          <!-- front curtain: closed at the start of the show, draws open after the loader -->
+          <div class="plx front-plx" data-depth="22" aria-hidden="true">
+            <div class="front-curtain"><div class="fc fc-l"></div><div class="fc fc-r"></div><div class="fc-spot"></div></div>
+          </div>
+
+          <div class="plx g-front" data-depth="26">
+            <div class="set set-drape-l"><img class="piece" src="assets/layers/drape-left-c.webp" alt=""><img class="piece soft" src="assets/layers/drape-left-soft.webp" alt=""></div>
+            <div class="set set-drape-r"><img class="piece" src="assets/layers/drape-right-c.webp" alt=""><img class="piece soft" src="assets/layers/drape-right-soft.webp" alt=""></div>
+            <div class="set set-valance"><img class="piece" src="assets/layers/valance-c.webp" alt=""><img class="piece soft" src="assets/layers/valance-soft.webp" alt=""></div>
+          </div>
+          <div class="plx g-beams" data-depth="26"><div class="ensemble beams" aria-hidden="true"></div></div>
+          <div class="plx g-rig" data-depth="26"><div class="ensemble rig" aria-hidden="true"></div></div>
+
+          <div class="plx g-fg" data-depth="40" aria-hidden="true">
+            <img class="fg fg-leaf" src="assets/layers/fg-leaf-big.webp" alt="">
+            <img class="fg fg-lotus" src="assets/layers/fg-lotus-a.webp" alt="">
+            <img class="fg fg-leaf2" src="assets/layers/fg-leaf-small.webp" alt="">
+            <img class="fg fg-lotus2" src="assets/layers/fg-lotus-b.webp" alt="">
+          </div>
+        </figure>
+
+        <div class="hero-copy">
+          <div class="hero-left">
+            <p class="label"><span class="mask"><span class="rise">St. Xavier’s College, Mumbai</span></span></p>
+            <span class="sparks" aria-hidden="true"><i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i><i class="spark s5" aria-hidden="true"></i><i class="spark s6" aria-hidden="true"></i></span>
+            <h1 id="hero-title" aria-label="Indian Music Group">
+              <span class="tline" aria-hidden="true"><span class="mask"><span class="tl">Indian</span></span></span>
+              <span class="tline it" aria-hidden="true"><span class="mask"><span class="tl">Music</span></span></span>
+              <span class="tline" aria-hidden="true"><span class="mask"><span class="tl">Group</span></span></span>
+            </h1>
+            <p class="lede"><span class="mask"><span class="rise">Indian classical music at Xavier’s since 1973.</span></span></p>
+          </div>
+          <div class="hero-right">
+            <p class="label"><span class="mask"><span class="rise">Next on stage</span></span></p>
+            <p class="jf-mark"><span class="mask"><span class="tl ribbon">Janfest</span></span></p>
+            <p class="jf-date"><span class="mask"><span class="rise">25 &amp; 26 January · The Quadrangle</span></span></p>
+            <p class="jf-count"><span class="mask"><span class="rise"><b class="days-left"></b> days to go</span></span></p>
+            <div class="hero-actions">
+              <a class="btn btn-music" href="#membership"><b class="eq" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b><span>Become a member</span><i aria-hidden="true">↗</i></a>
+            </div>
+            <a class="scroll-cue" href="#about"><span class="cue-text">Scroll into the lotus</span><span class="cue-line" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+      <!-- the dive: petals and leaves fly past the camera as it goes through the orb -->
+      <div class="dive-fly" aria-hidden="true">
+        <img class="fly" src="assets/layers/lotus-a.webp" alt="" data-a="205" data-d="1">
+        <img class="fly" src="assets/layers/leaf-small.webp" alt="" data-a="330" data-d=".9">
+        <img class="fly" src="assets/layers/lotus-b.webp" alt="" data-a="40" data-d="1.1">
+        <img class="fly" src="assets/layers/lilypad-bud.webp" alt="" data-a="135" data-d=".95">
+      </div>
+    </section>
+
+    <!-- ============ POND: everything after the stage lives on lotus water ============ -->
+    <div class="pond">
+      <canvas class="pond-water" aria-hidden="true"></canvas>
+      <div class="pond-lead" aria-hidden="true"></div>
+      <div class="lilies" aria-hidden="true">
+        <img class="lily lily-1" src="assets/layers/lilypad-bud.webp" alt="" loading="lazy" data-speed="-18">
+        <img class="lily lily-2" src="assets/layers/lilypad-bud.webp" alt="" loading="lazy" data-speed="-30">
+        <img class="lily lily-3" src="assets/layers/lilypad-bud.webp" alt="" loading="lazy" data-speed="-12">
+      </div>
+
+      <section class="about sec" id="about" aria-labelledby="about-title">
+        <img class="sticker stk-tabla" src="assets/stickers/tabla.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+        <p class="sec-head" aria-hidden="true"><span class="sec-no">01</span><span class="sec-name">Since 1973</span><span class="sec-deva">०१</span></p>
+        <div class="about-grid">
+          <div class="about-lotus" aria-hidden="true">
+            <div class="al-plants">
+              <img class="al al-leaf" src="assets/layers/al-leaf-big.webp" alt="">
+              <img class="al al-small" src="assets/layers/al-leaf-small.webp" alt="">
+              <img class="al al-a" src="assets/layers/al-lotus-a.webp" alt="">
+              <img class="al al-b" src="assets/layers/al-lotus-b.webp" alt="">
+            </div>
+            <div class="waterline"><i class="rp r1"></i><i class="rp r2"></i><i class="rp r3"></i><i class="rp r4"></i><i class="rp r5"></i></div>
+          </div>
+          <div class="about-copy">
+            <!-- Annnimate inline-image-headline: photo slots open between the words -->
+            <h2 id="about-title" class="iih" data-split>Three students, <span class="slot" aria-hidden="true"><img src="assets/photos/birthday-2.webp" alt="" loading="lazy"></span> one principal and a <span class="slot" aria-hidden="true"><img src="assets/photos/baithak-2.webp" alt="" loading="lazy"></span> tabla maestro.</h2>
+            <p class="body focus-p" data-reveal>IMG began with <span class="fname">Chandu Kapadia</span>, <span class="fname">Harish Kapadia</span> and <span class="fname">Yusuf Gandhi</span>, guided by the principal, <span class="fname">Fr. Lancy Pereira</span>, and by <span class="fname">Ustad Alla Rakha Khan</span>. It started with small concerts and baithaks inside the college. Today it is the oldest college-run Indian classical music group in the country, and its flagship, Janfest, is known across Mumbai.</p>
+            <dl class="stats">
+              <div><dt>Founded</dt><dd data-count="1973">1973</dd></div>
+              <div><dt>Janfest since</dt><dd data-count="1979">1979</dd></div>
+              <div><dt>Listeners at Janfest</dt><dd data-count="2000" data-suffix="+">2000+</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="janfest sec" id="janfest" aria-labelledby="janfest-title">
+        <p class="sec-head" aria-hidden="true"><span class="sec-no">02</span><span class="sec-name">The flagship</span><span class="sec-deva">०२</span></p>
+        <!-- Annnimate text-split-zoom: a Janfest photo opens between the two halves of the word -->
+        <h2 id="janfest-title" class="split-zoom jf-split" aria-label="Janfest"><span class="sz-word" aria-hidden="true">Jan</span><span class="sz-photo" aria-hidden="true"><img src="assets/photos/janfest-crowd.webp" alt="" loading="lazy" width="1400" height="933"></span><span class="sz-word" aria-hidden="true">fest</span></h2>
+        <div class="jf-grid">
+          <div class="arch-wrap" data-reveal>
+            <div class="arch">
+              <svg class="arch-svg" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <path id="arch-shape" d="M0,420 V150 C0,120 18,104 40,98 C46,80 62,70 78,72 C84,50 104,38 122,40 C128,20 140,8 150,0 C160,8 172,20 178,40 C196,38 216,50 222,72 C238,70 254,80 260,98 C282,104 300,120 300,150 V420 Z"/>
+                </defs>
+                <use href="#arch-shape" class="arch-fill"/>
+                <use href="#arch-shape" fill="none" class="arch-line" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <p class="arch-num"><span class="days-left"></span></p>
+              <p class="arch-cap">days to go</p>
+            </div>
+            <img class="arch-lotus al-1" src="assets/layers/arch-lotus-a.webp" alt="" aria-hidden="true">
+            <img class="arch-lotus al-2" src="assets/layers/arch-lotus-b.webp" alt="" aria-hidden="true">
+          </div>
+          <div class="janfest-copy">
+            <p class="body" data-reveal>Every year on the 25th and 26th of January, IMG fills the Xavier’s quadrangle with two nights of classical music. Janfest has run since 1979, and more than 2000 people come to listen.</p>
+            <p class="body small" data-reveal>IMG announces the line-up at the end of the Birthday Concert, the curtain raiser held on the day IMG was founded.</p>
+            <p data-reveal><a class="btn ghost" href="/venue"><span>See the venue plan</span><i aria-hidden="true">→</i></a></p>
+            <!-- Annnimate shape-reveal: the photo opens through the jharokha arch -->
+            <figure class="spot shape-reveal" data-spot>
+              <div class="sr-window"><img src="assets/photos/janfest-kishori.webp" alt="Smt. Kishori Amonkar singing at Janfest" loading="lazy" width="999" height="1343"><div class="spot-veil" aria-hidden="true"></div></div>
+              <figcaption>Smt. Kishori Amonkar, vocals, at Janfest</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="events sec" id="events" aria-labelledby="events-title">
+        <!-- Annnimate word-split-expand: a photo between two words grows until it fills the screen -->
+        <div class="wse">
+          <div class="wse-stage">
+            <p class="sec-head" aria-hidden="true"><span class="sec-no">03</span><span class="sec-name">Events</span><span class="sec-deva">०३</span></p>
+            <h2 id="events-title" class="wse-line" aria-label="Seven events through the year"><span class="wse-word" aria-hidden="true">Seven</span><span class="wse-gap" aria-hidden="true"></span><span class="wse-word" aria-hidden="true">events</span></h2>
+            <p class="wse-sub" aria-hidden="true">through the year</p>
+            <div class="wse-frame" aria-hidden="true"><img src="assets/photos/malhaar.webp" alt="" loading="lazy"></div>
+            <p class="wse-cap"><span class="ribbon">Malhaar ke Prakaar</span> A monsoon evening of the different forms of Raag Malhaar.</p>
+          </div>
+        </div>
+        <div class="events-rail">
+          <img class="sticker stk-veena" src="assets/stickers/veena.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+          <div class="events-track">
+            <article class="ev">
+              <div class="ev-photo"><img src="assets/photos/birthday-1.webp" alt="Musicians performing at the IMG Birthday Concert" loading="lazy"></div>
+              <p class="ev-no">i</p>
+              <h3><span class="ribbon">Birthday Concert</span></h3>
+              <p>The curtain raiser to Janfest, held on the day IMG was founded. Pt. Hariprasad Chaurasia, Pt. Ronu Majumdar, Devaki Pandit and Pt. Yogesh Samsi have played it.</p>
+            </article>
+            <article class="ev">
+              <div class="ev-photo ev-art art-viraasat" aria-hidden="true"><img src="assets/layers/lotus-b.webp" alt=""><img src="assets/layers/lotus-a.webp" alt=""></div>
+              <p class="ev-no">ii</p>
+              <h3><span class="ribbon">Viraasat</span></h3>
+              <p>A concert for young instrumentalists, dancers and vocalists.</p>
+            </article>
+            <article class="ev">
+              <div class="ev-photo ev-art art-mac" aria-hidden="true"><span>Sa</span><span>Re</span><span>Ga</span><span>Ma</span><span>Pa</span></div>
+              <p class="ev-no">iii</p>
+              <h3><span class="ribbon">Music Appreciation Course</span></h3>
+              <p>Two days of lecture demonstrations and workshops on the basics of Indian classical music. Honours students at Xavier’s earn one credit.</p>
+            </article>
+            <article class="ev">
+              <div class="ev-photo"><img src="assets/photos/swar-rhythm.webp" alt="Swar Rhythm on stage under blue lights" loading="lazy"></div>
+              <p class="ev-no">iv</p>
+              <h3><span class="ribbon">Swar Rhythm</span></h3>
+              <p>Indian classical and Western musicians on one stage.</p>
+            </article>
+            <article class="ev ev-night">
+              <div class="ev-photo ev-art art-rain" aria-hidden="true"><span class="glow big">Malhaar</span></div>
+              <p class="ev-no">v</p>
+              <h3><span class="ribbon">Malhaar ke Prakaar</span></h3>
+              <p>A monsoon evening of the different forms of Raag Malhaar.</p>
+            </article>
+            <article class="ev">
+              <div class="ev-photo"><img src="assets/photos/baithak-1.webp" alt="Students performing at a Baithak" loading="lazy"></div>
+              <p class="ev-no">vi</p>
+              <h3><span class="ribbon">Baithak</span></h3>
+              <p>Xavier’s students take the stage with classical music and dance.</p>
+            </article>
+            <article class="ev">
+              <div class="ev-photo ev-art art-aaroh" aria-hidden="true"><span>Sa</span><span>Re</span><span>Ga</span><span>Ma</span><span>Pa</span><span>Dha</span><span>Ni</span><span>Sa’</span></div>
+              <p class="ev-no">vii</p>
+              <h3><span class="ribbon">Aaroh</span></h3>
+              <p>A stage for young vocalists, instrumentalists and dancers, named after the ascending scale.</p>
+            </article>
+          </div>
+          <div class="rail-meter" aria-hidden="true"><span class="rm-label">The IMG calendar</span><span class="rm-line"><i></i></span><span class="rm-count"><b>i</b> of vii</span></div>
+        </div>
+      </section>
+
+      <!-- curved marquee (Originkit Curved Marquee): the band is drawn once; the words ride the curve
+           as separate composited spans, so the loop never re-lays out or repaints text -->
+      <div class="marquee" aria-hidden="true">
+        <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice">
+          <path id="marquee-path" d="M-200,70 C300,230 1100,230 1640,70" fill="none"/>
+          <use href="#marquee-path" class="marquee-band"/>
+          <use href="#marquee-path" class="marquee-edge"/>
+        </svg>
+        <div class="mq-words"></div>
+      </div>
+
+      <section class="membership sec" id="membership" aria-labelledby="membership-title">
+        <img class="orn-mandala mandala-join" src="assets/layers/mandala.svg" alt="" aria-hidden="true">
+        <p class="sec-head" aria-hidden="true"><span class="sec-no">04</span><span class="sec-name">Membership</span><span class="sec-deva">०४</span></p>
+        <!-- text-split-zoom again: the lotus from the stage opens between the words -->
+        <h2 id="membership-title" class="split-zoom join-split" aria-label="Join IMG"><span class="sz-word" aria-hidden="true">Join</span><span class="sz-photo sz-orb" aria-hidden="true"><img src="assets/layers/orb.webp" alt="" loading="lazy" width="900" height="900"></span><span class="sz-word" aria-hidden="true">IMG</span></h2>
+        <img class="sticker stk-harmonium" src="assets/stickers/harmonium.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+        <div class="tickets">
+          <article class="ticket">
+            <p class="t-kind">Annual · Student</p>
+            <p class="t-price"><small>₹</small>500</p>
+            <p class="t-note">For students of St. Xavier’s College, Mumbai. Valid for one year.</p>
+          </article>
+          <article class="ticket">
+            <p class="t-kind">Annual · Non-student</p>
+            <p class="t-price"><small>₹</small>1000</p>
+            <p class="t-note">For anyone outside Xavier’s. Valid for one year.</p>
+          </article>
+          <article class="ticket t-gold">
+            <p class="t-kind">5-year</p>
+            <p class="t-price"><small>₹</small>4000</p>
+            <p class="t-note">Valid for five years, so you don’t renew each year.</p>
+          </article>
+        </div>
+        <ul class="perks" data-reveal>
+          <li>Tapes and recordings from the IMG library</li>
+          <li>Event updates on WhatsApp, email or a call</li>
+          <li>Discounts on Janfest tickets</li>
+        </ul>
+        <div class="mem-cta" data-reveal>
+          <a class="btn big btn-music" href="https://forms.gle/pYCKLypdTFAhcgcdA" target="_blank" rel="noopener"><b class="eq" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b><span>Show your interest</span><i aria-hidden="true">↗</i></a>
+          <p class="fine">We issue memberships in person. The form only records your interest.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer on a visible grid (MVM-style rules), uncovered with a parallax scrub (Annnimate dock-footer) -->
+  <footer class="site-footer">
+    <div class="ft-inner">
+      <div class="ft-grid">
+        <div class="ft-row ft-top">
+          <p class="ft-cell ft-say"><span class="m"><span>Come and</span></span> <span class="m"><span><em>listen.</em></span></span></p>
+          <div class="ft-cell ft-up"><a class="btn ghost" href="#top"><span>Back to the stage</span><i aria-hidden="true">↑</i></a></div>
+        </div>
+        <div class="ft-row ft-cols">
+          <div class="ft-cell">
+            <h2 class="label">Write to us</h2>
+            <p><a href="mailto:img@xaviers.edu">img@xaviers.edu</a></p>
+            <p class="ft-dim">94418 05518<br>74998 85588<br>85919 16445</p>
+          </div>
+          <div class="ft-cell">
+            <h2 class="label">Find us</h2>
+            <p>St. Xavier’s College (Autonomous)<br>5, Mahapalika Marg<br>Mumbai 400001</p>
+          </div>
+          <div class="ft-cell">
+            <h2 class="label">Follow</h2>
+            <ul class="ft-links">
+              <li><a href="https://www.instagram.com/indianmusicgroup/">Instagram <i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.youtube.com/user/IndianMusicGroup">YouTube <i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.facebook.com/indianmusicgroup/">Facebook <i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.linkedin.com/company/indian-music-group/">LinkedIn <i aria-hidden="true">↗</i></a></li>
+            </ul>
+          </div>
+          <div class="ft-cell ft-next">
+            <h2 class="label">Next on stage</h2>
+            <p class="ft-jf"><span class="ribbon">Janfest</span></p>
+            <p class="ft-days"><b class="days-left"></b> days to go</p>
+            <p class="ft-dim">25 &amp; 26 January · The Quadrangle</p>
+          </div>
+        </div>
+                  <img class="orn-mandala mandala-foot" src="assets/layers/mandala.svg" alt="" aria-hidden="true">
+        <div class="ft-row ft-sig">
+          <img class="sticker stk-mudra" src="assets/stickers/mudra.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+          <span class="ft-deva" aria-hidden="true">संगीत</span>
+          <img class="ft-logo" src="assets/layers/logo-white.webp" width="1200" height="516" alt="Indian Music Group">
+          <img class="ft-lotus" src="assets/layers/lotus-line.webp" alt="" aria-hidden="true" loading="lazy">
+        </div>
+        <div class="ft-row ft-base">
+          <p class="ft-cell">© Indian Music Group</p>
+          <p class="ft-cell">St. Xavier’s College, Mumbai</p>
+          <p class="ft-cell">Est. 1973</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- demo picker (only with ?demo): compare looks and pond shaders live -->
+  <form class="demo" hidden aria-label="Design options">
+    <fieldset><legend>Look</legend>
+      <label><input type="radio" name="look" value="raga"> Raga</label>
+      <label><input type="radio" name="look" value="poster"> Poster</label>
+      <label><input type="radio" name="look" value="classic"> Classic</label>
+    </fieldset>
+    <fieldset><legend>Pond</legend>
+      <label><input type="radio" name="bg" value="silk"> Silk</label>
+      <label><input type="radio" name="bg" value="pool"> Pool</label>
+      <label><input type="radio" name="bg" value="smoke"> Smoke</label>
+    </fieldset>
+  </form>
+</body>
+</html>

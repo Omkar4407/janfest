@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0a1f">
+  <meta name="description" content="The Janfest seating plan with live seat availability. Indian Music Group, St. Xavier's College, Mumbai.">
+  <title>Venue plan · Indian Music Group</title>
+  <link rel="icon" href="/site/assets/layers/orb.webp">
+  <link rel="preload" href="/site/assets/fonts/RozhaOne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site/assets/fonts.css?v=12">
+  <link rel="stylesheet" href="/site/venue.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="vh">
+    <a class="wordmark" href="/" aria-label="Indian Music Group, home"><img src="/site/assets/layers/logo-white.webp" width="1200" height="516" alt=""></a>
+    <a class="back" href="/#janfest"><i aria-hidden="true">←</i>Back to Janfest</a>
+  </header>
+
+  <main id="main">
+    <p class="kicker">Janfest · 25 and 26 January</p>
+    <h1>Venue <em>plan</em></h1>
+    <p class="lede">Where you can sit, and which seats are already taken. Availability on this page is live.</p>
+
+    <div class="vbar" aria-live="polite">
+      <p class="stat"><b id="n-free">–</b> Available</p>
+      <p class="stat"><b id="n-reserved">–</b> Reserved</p>
+      <p class="stat"><b id="n-booked">–</b> Booked</p>
+      <span class="stamp" id="plan-stamp"></span>
+    </div>
+    <p class="note" id="plan-note" role="status" hidden></p>
+
+    <div class="plan-wrap"><div id="plan"></div></div>
+    <p class="hint">Scroll sideways to see the whole plan.</p>
+
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="color:#000">X</span> Booked</li>
+      <li><span class="sw">R</span> Reserved</li>
+      <li class="zones" aria-label="Sections"><span><i style="background:#D53F2C"></i>sofa</span><span><i style="background:#00AB5C"></i>green</span><span><i style="background:#9414BB"></i>purple</span><span><i style="background:#00FFFE"></i>cyan</span><span><i style="background:#384BC6"></i>blue</span><span><i style="background:#D7000F"></i>red</span></li>
+    </ul>
+    <p class="fine">Seats without a mark are free. Each sofa seats three. Tickets are issued by Indian Music Group; this page only shows the plan.</p>
+    <noscript><p>The seating plan needs JavaScript.</p></noscript>
+  </main>
+
+  <script src="/venue-layout.js"></script>
+  <script src="/site/venue-map.js"></script>
+  <script src="/site/venue.js?v=2"></script>
+</body>
+</html>

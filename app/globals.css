@@ -107,7 +107,7 @@ select.st.accepted{color:var(--ok)}select.st.rejected{color:var(--err)}select.st
 .vsel{min-height:44px;font-size:13px;color:var(--muted);word-break:break-word}
 .vacts{display:grid;gap:8px;margin-top:14px}
 .vb{padding:11px;border:0;border-radius:8px;font:600 14px system-ui,sans-serif;cursor:pointer;color:#fff}
-.vb.r{background:#b8741a}.vb.x{background:#b23a2b}.vb.a{background:#1f8a43}
+.vb.k{background:#5b4b8a}.vb.r{background:#b8741a}.vb.x{background:#b23a2b}.vb.a{background:#1f8a43}
 .vb:disabled{opacity:.45;cursor:default}
 .vstats{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-size:14px}
 .vstats dt{color:var(--muted)}.vstats dd{margin:0;font-weight:700;text-align:right}

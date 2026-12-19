@@ -42,3 +42,17 @@ h1 em { font-family:var(--sung); color:var(--accent); }
 .legend .zones i { width:16px; height:16px; border:1px solid #000; display:inline-block; }
 .fine { margin:22px 0 0; max-width:60ch; font-size:.85rem; opacity:.7; }
 noscript p { padding:14px; background:#17123a; }
+
+/* price key and marks */
+.key { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:36px 56px; margin:36px 0 0; padding-top:28px; border-top:1px solid var(--rule); }
+.key h2 { margin:0 0 14px; font:400 1.5rem/1.1 var(--display); color:var(--ivory); }
+.key h2 span { display:block; margin-top:.4em; font:600 .72rem var(--ui); font-stretch:85%; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+.prices, .marks { margin:0; padding:0; list-style:none; }
+.prices li { display:grid; grid-template-columns:22px 1fr auto; align-items:center; gap:14px; padding:9px 0; border-bottom:1px solid var(--rule); }
+.prices li i { width:22px; height:22px; border:1px solid #000; display:block; }
+.prices li b { font:400 1.25rem/1 var(--display); color:var(--gold); }
+.prices li.sub { display:block; padding:6px 0 10px 36px; font-size:.82rem; opacity:.72; }
+.marks li { display:flex; align-items:flex-start; gap:.8em; padding:9px 0; border-bottom:1px solid var(--rule); font-size:.95rem; }
+.marks .sw { flex:none; }
+.sw.star { font-size:20px; line-height:30px; }
+.sw.box { background:transparent; border:2px solid #ff0016; }

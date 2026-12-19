@@ -9,7 +9,7 @@
   <link rel="icon" href="/site/assets/layers/orb.webp">
   <link rel="preload" href="/site/assets/fonts/RozhaOne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site/assets/fonts.css?v=12">
-  <link rel="stylesheet" href="/site/venue.css?v=2">
+  <link rel="stylesheet" href="/site/venue.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,7 +26,8 @@
     <div class="vbar" aria-live="polite">
       <p class="stat"><b id="n-free">–</b> Available</p>
       <p class="stat"><b id="n-reserved">–</b> Reserved</p>
-      <p class="stat"><b id="n-booked">–</b> Booked</p>
+      <p class="stat"><b id="n-blocked">–</b> Blocked</p>
+      <p class="stat"><b id="n-booked">–</b> Sold out</p>
       <span class="stamp" id="plan-stamp"></span>
     </div>
     <p class="note" id="plan-note" role="status" hidden></p>
@@ -34,17 +35,34 @@
     <div class="plan-wrap"><div id="plan"></div></div>
     <p class="hint">Scroll sideways to see the whole plan.</p>
 
-    <ul class="legend" aria-label="Legend">
-      <li><span class="sw" style="color:#000">X</span> Booked</li>
-      <li><span class="sw">R</span> Reserved</li>
-      <li class="zones" aria-label="Sections"><span><i style="background:#D53F2C"></i>sofa</span><span><i style="background:#00AB5C"></i>green</span><span><i style="background:#9414BB"></i>purple</span><span><i style="background:#00FFFE"></i>cyan</span><span><i style="background:#384BC6"></i>blue</span><span><i style="background:#D7000F"></i>red</span></li>
-    </ul>
-    <p class="fine">Seats without a mark are free. Each sofa seats three. Tickets are issued by Indian Music Group; this page only shows the plan.</p>
+    <section class="key" aria-labelledby="key-h">
+      <div class="key-col">
+        <h2 id="key-h">Price key <span>Season passes, per person</span></h2>
+        <ul class="prices">
+          <li><i style="background:#D53F2C"></i><span>Sofa seat</span><b>₹7,000</b></li>
+          <li class="sub">Price per sofa seat. Each sofa has 3 sofa seats.</li>
+          <li><i style="background:#00AB5C"></i><span>Green seats</span><b>₹5,500</b></li>
+          <li><i style="background:#9414BB"></i><span>Purple seats</span><b>₹4,500</b></li>
+          <li><i style="background:#00FFFE"></i><span>Cyan seats</span><b>₹3,000</b></li>
+          <li><i style="background:#384BC6"></i><span>Blue seats</span><b>₹1,470</b></li>
+          <li><i style="background:#D7000F"></i><span>Red seats</span><b>₹900</b></li>
+        </ul>
+      </div>
+      <div class="key-col">
+        <h2>Marks on the plan</h2>
+        <ul class="marks">
+          <li><span class="sw">R</span> Seats are reserved</li>
+          <li><span class="sw">X</span> Seats are sold out</li>
+          <li><span class="sw star">*</span> Seats are blocked. A block is held for 48 hours; if the seat is not booked by then, it is available again.</li>
+          <li><span class="sw box"></span> Seats inside the red outline are for sale on BookMyShow.</li>
+        </ul>
+      </div>
+    </section>
     <noscript><p>The seating plan needs JavaScript.</p></noscript>
   </main>
 
   <script src="/venue-layout.js"></script>
   <script src="/site/venue-map.js"></script>
-  <script src="/site/venue.js?v=2"></script>
+  <script src="/site/venue.js?v=3"></script>
 </body>
 </html>

@@ -10,21 +10,28 @@ $$;
 -- Seats the admin has marked by hand. A seat with no row here and no ticket is available.
 create table if not exists seat_marks (
   seat_key   text primary key,
-  state      text not null check (state in ('booked', 'reserved')),
+  state      text not null check (state in ('booked', 'reserved', 'blocked')),
   note       text,
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  expires_at timestamptz                      -- only for 'blocked': the hold lapses by itself after 48 hours
 );
+-- (for databases that ran an earlier version of this file)
+alter table seat_marks add column if not exists expires_at timestamptz;
+alter table seat_marks drop constraint if exists seat_marks_state_check;
+alter table seat_marks add constraint seat_marks_state_check check (state in ('booked', 'reserved', 'blocked'));
 alter table seat_marks enable row level security;
 grant all on table seat_marks to service_role;
 
 -- What the public website may see: seat key + state only (no names, invoices or tokens). Called by the server (/api/public/venue).
--- A seat with an issued ticket is always 'booked'; otherwise the admin's mark (booked / reserved) applies.
+-- A seat with an issued ticket is always 'booked'; otherwise the admin's mark applies. A block (48 h hold) counts only until it expires,
+-- after which the seat is simply available again.
 create or replace function venue_seats() returns table (seat_key text, state text)
 language sql stable security definer set search_path = public as $$
   select venue_seat_key(t.row_no, t.seat_no), 'booked'::text from tickets t group by 1
   union all
   select m.seat_key, m.state from seat_marks m
-   where not exists (select 1 from tickets t where venue_seat_key(t.row_no, t.seat_no) = m.seat_key)
+   where (m.state <> 'blocked' or m.expires_at > now())
+     and not exists (select 1 from tickets t where venue_seat_key(t.row_no, t.seat_no) = m.seat_key)
 $$;
 revoke all on function venue_seats() from public, anon, authenticated;
 grant execute on function venue_seats() to service_role;
@@ -55,8 +62,8 @@ begin
     if taken is not null then
       raise exception 'SEAT_TAKEN:%', taken;
     end if;
-    select state into marked from seat_marks where seat_key = venue_seat_key(p_row, p_seat);
-    if marked is not null then
+    select state into marked from seat_marks where seat_key = venue_seat_key(p_row, p_seat) and state in ('booked', 'reserved');
+    if marked is not null then  -- a block is a hold for the buyer, so issuing the ticket is allowed
       raise exception 'SEAT_MARKED:%', marked;
     end if;
   end if;

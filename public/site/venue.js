@@ -4,20 +4,21 @@
   var mapEl = document.getElementById("plan");
   var note = document.getElementById("plan-note");
   var stamp = document.getElementById("plan-stamp");
-  var out = { free: document.getElementById("n-free"), reserved: document.getElementById("n-reserved"), booked: document.getElementById("n-booked") };
+  var out = { free: document.getElementById("n-free"), reserved: document.getElementById("n-reserved"), blocked: document.getElementById("n-blocked"), booked: document.getElementById("n-booked") };
   var map = window.VenueMap.mount(mapEl, { status: {} });
   var last = "";
 
   function show(msg) { note.textContent = msg || ""; note.hidden = !msg; }
 
   function paint(status) {
-    var c = { reserved: 0, booked: 0 };
-    L.units.forEach(function (u) { var s = status[u[0]]; if (s === "booked" || s === "reserved") c[s]++; });
+    var c = { reserved: 0, blocked: 0, booked: 0 };
+    L.units.forEach(function (u) { var s = status[u[0]]; if (s === "booked" || s === "reserved" || s === "blocked") c[s]++; });
     var sig = JSON.stringify(status);
     if (sig !== last) { last = sig; map.update({ status: status }); } // redraw only when something changed
     out.booked.textContent = c.booked;
     out.reserved.textContent = c.reserved;
-    out.free.textContent = L.units.length - c.booked - c.reserved;
+    out.blocked.textContent = c.blocked;
+    out.free.textContent = L.units.length - c.booked - c.reserved - c.blocked;
     stamp.textContent = "Updated " + new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   }
 

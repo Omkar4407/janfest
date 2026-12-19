@@ -3,9 +3,10 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { VENUE_LAYOUT as L } from "@/lib/venue-layout";
 import { SOFAS, UNITS, UNIT_BY_KEY, ZONE_COLOUR, seatName } from "@/lib/venue";
 
-type Mark = { state: "booked" | "reserved"; note: string | null };
+type Mark = { state: "booked" | "reserved" | "blocked"; note: string | null; expires_at: string | null };
 interface Data { marks: Record<string, Mark>; sold: Record<string, string[]> }
-type Eff = "booked" | "reserved" | "sold" | "free";
+type Eff = "booked" | "reserved" | "blocked" | "sold" | "free";
+const until = (iso: string | null) => (iso ? new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "");
 const POLL_MS = 4000;
 
 async function call(path: string, init?: RequestInit) {
@@ -26,7 +27,7 @@ const Plan = memo(function Plan({ eff, sel, marks, sold, onSeat, onRow }: {
 }) {
   const sofaText = Object.entries(SOFAS).map(([name, seats]) => {
     const free = seats.filter((u) => eff[u[0]] === "free");
-    if (free.length < 2) return null;
+    if (free.length < 2 || seats.indexOf(free[free.length - 1]) - seats.indexOf(free[0]) !== free.length - 1) return null; // label only over seats that sit side by side
     const x0 = free[0][4], x1 = free[free.length - 1][4] + free[free.length - 1][6];
     return { name, x: (x0 + x1) / 2, y: seats[0][5] + seats[0][7] / 2 + 3.6, small: free.length < 3, allFree: free.length === 3 };
   });
@@ -41,12 +42,12 @@ const Plan = memo(function Plan({ eff, sel, marks, sold, onSeat, onRow }: {
       {L.outlines.map((p, i) => <polyline key={i} points={p.map((q) => q.join(",")).join(" ")} fill="none" stroke="#ff0016" strokeWidth={2} />)}
       {UNITS.map((u) => {
         const k = u[0], e = eff[k] ?? "free";
-        const glyph = e === "reserved" ? "R" : e === "free" ? "" : "X";
-        const tip = `${seatName(u)} · ${e === "sold" ? `Sold (${(sold[k] ?? []).join(", ")})` : e === "booked" ? "Booked" : e === "reserved" ? "Reserved" : "Available"}${marks[k]?.note ? ` · ${marks[k].note}` : ""}`;
+        const glyph = e === "reserved" ? "R" : e === "blocked" ? "*" : e === "free" ? "" : "X";
+        const tip = `${seatName(u)} · ${e === "sold" ? `Sold (${(sold[k] ?? []).join(", ")})` : e === "booked" ? "Booked" : e === "reserved" ? "Reserved" : e === "blocked" ? `Blocked until ${until(marks[k]?.expires_at ?? null)}` : "Available"}${marks[k]?.note ? ` · ${marks[k].note}` : ""}`;
         return (
           <g key={k} className="vm-s" onClick={(e) => onSeat(k, e)}>
             <rect x={u[4]} y={u[5]} width={u[6]} height={u[7]} fill={ZONE_COLOUR[u[3]]} stroke="#000" strokeWidth={allFree.has(u[1]) ? 0 : 0.8} />
-            {glyph && <text x={u[4] + u[6] / 2} y={u[5] + u[7] / 2 + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={glyph === "X" && u[3] === "sofa" ? "#fff" : "#000"} pointerEvents="none">{glyph}</text>}
+            {glyph && <text x={u[4] + u[6] / 2} y={u[5] + u[7] / 2 + (glyph === "*" ? 8 : 5)} textAnchor="middle" fontSize={glyph === "*" ? 20 : 14} fontWeight={700} fill={glyph !== "R" && u[3] === "sofa" ? "#fff" : "#000"} pointerEvents="none">{glyph}</text>}
             {e === "sold" && <circle cx={u[4] + u[6] - 3.5} cy={u[5] + 3.5} r={1.8} fill={u[3] === "sofa" ? "#fff" : "#000"} pointerEvents="none" />}
             <title>{tip}</title>
           </g>
@@ -119,7 +120,7 @@ export default function Venue() {
   }, [data]);
 
   const counts = useMemo(() => {
-    const c = { total: UNITS.length, free: 0, reserved: 0, booked: 0, sold: 0 };
+    const c = { total: UNITS.length, free: 0, reserved: 0, blocked: 0, booked: 0, sold: 0 };
     for (const k in eff) c[eff[k]]++;
     return c;
   }, [eff]);
@@ -144,13 +145,13 @@ export default function Venue() {
 
   const onRow = useCallback((row: string) => toggle(UNITS.filter((u) => u[1] === row && eff[u[0]] !== "sold").map((u) => u[0])), [eff, toggle]);
 
-  async function apply(state: "booked" | "reserved" | "available") {
+  async function apply(state: "booked" | "reserved" | "blocked" | "available") {
     if (!sel.size) return;
     saving.current = true;
     setBusy(true);
     try {
       await call("/api/venue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keys: [...sel], state, note }) });
-      setInfo(`${sel.size} seat${sel.size > 1 ? "s" : ""} ${state === "available" ? "made available" : "marked " + state}.`);
+      setInfo(`${sel.size} seat${sel.size > 1 ? "s" : ""} ${state === "available" ? "made available" : state === "blocked" ? "blocked for 48 hours" : "marked " + state}.`);
       setSel(new Set());
       setNote("");
       setErr("");
@@ -190,6 +191,7 @@ export default function Venue() {
               <input placeholder="e.g. Reserved for chief guest" value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
               <div className="vacts">
                 <button className="vb r" disabled={!sel.size || busy} onClick={() => apply("reserved")}>Mark reserved (R)</button>
+                <button className="vb k" disabled={!sel.size || busy} onClick={() => apply("blocked")}>Block for 48 hours (*)</button>
                 <button className="vb x" disabled={!sel.size || busy} onClick={() => apply("booked")}>Mark booked (X)</button>
                 <button className="vb a" disabled={!sel.size || busy} onClick={() => apply("available")}>Make available</button>
               </div>
@@ -201,11 +203,12 @@ export default function Venue() {
               <dl className="vstats">
                 <dt>Available</dt><dd>{counts.free}</dd>
                 <dt>Reserved (R)</dt><dd>{counts.reserved}</dd>
-                <dt>Booked by hand (X)</dt><dd>{counts.booked}</dd>
+                <dt>Blocked (*)</dt><dd>{counts.blocked}</dd>
+                <dt>Sold out by hand (X)</dt><dd>{counts.booked}</dd>
                 <dt>Sold with a ticket</dt><dd>{counts.sold}</dd>
                 <dt>Total</dt><dd>{counts.total}</dd>
               </dl>
-              <p className="vnote">A seat with an issued ticket shows as booked on the website and can only change through its ticket. Generating a ticket for a seat that is marked here asks you to tick Reissue first.</p>
+              <p className="vnote">A block holds a seat for 48 hours; if it is not booked by then it becomes available again by itself. Issuing a ticket for a blocked seat is allowed and ends the block. A seat with an issued ticket shows as sold out on the website and can only change through its ticket. Generating a ticket for a seat that is marked here asks you to tick Reissue first.</p>
             </div>
           </aside>
         </div>
